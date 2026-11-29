@@ -45,6 +45,18 @@
 #tl-join.is-done .tl-join-note,#tl-join.is-error .tl-join-note,#tl-join.is-invalid .tl-join-note{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #tl-join.is-error .tl-join-note{flex:1;color:#9B2C2C}
 #tl-join.is-invalid .tl-join-note{flex:none;color:#9B2C2C}
+@media(min-width:641px){
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);align-items:start;column-gap:16px;row-gap:10px;padding:14px 20px!important}
+.hdr .hdr-row{display:contents!important}
+.hdr .hdr-row>div:first-child{grid-column:1;grid-row:1}
+.hdr .tabs{grid-column:1;grid-row:2;margin-top:0;align-self:end}
+.hdr .hdr-row>div:last-child{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;align-self:stretch;text-align:right;min-width:0}
+#tl-join-slot{display:flex;justify-content:flex-end;margin-top:auto;max-width:100%}
+#tl-join{position:static;z-index:auto;height:25px;max-width:100%;padding:2px 2px 2px 10px;gap:6px}
+.tl-join-label{font-size:10px}
+.tl-join-email{font-size:12px;line-height:19px;height:19px;padding:0;width:10em}
+.tl-join-go{width:19px;height:19px;min-height:0;font-size:13px}
+}
 @media(max-width:640px){
 .hdr.tl-join-pad{padding-bottom:48px!important}
 }
@@ -55,16 +67,24 @@
     <a class="skip" href="#main">Skip to content</a>
     <div class="wrap" data-share-inert>
       <main id="main" tabindex="-1">
-        <header class="hero">
-          <div id="tl-join-slot"></div>
-          <p class="play-mark">PLAY</p>
-          <h1>Team League</h1>
-          <p class="tagline">Draft teams. Stack wins. Beat your friends.</p>
-          <div class="tl-share" data-share-root>
-            <button type="button" class="tl-share-trigger" data-share-trigger aria-expanded="false" aria-haspopup="dialog" aria-controls="tl-share-dialog">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M8 10H5v11h14V10h-3"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 3v12M8 7l4-4 4 4"/></svg>
-              Share Team League
-            </button>
+        <header class="hero hdr">
+          <div class="hdr-row">
+            <div>
+              <p class="play-mark">PLAY</p>
+              <h1>Team League</h1>
+            </div>
+            <div>
+              <div id="tl-join-slot"></div>
+            </div>
+          </div>
+          <div class="tabs">
+            <p class="tagline">Draft teams. Stack wins. Beat your friends.</p>
+            <div class="tl-share" data-share-root>
+              <button type="button" class="tl-share-trigger" data-share-trigger aria-expanded="false" aria-haspopup="dialog" aria-controls="tl-share-dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M8 10H5v11h14V10h-3"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 3v12M8 7l4-4 4 4"/></svg>
+                Share Team League
+              </button>
+            </div>
           </div>
         </header>
 
@@ -153,6 +173,7 @@ var TL_JOIN={
   if(mobile){
    bar.classList.add("is-mobile");
    hdr.classList.add("tl-join-pad");
+   if(bar.parentNode!==document.body)document.body.appendChild(bar);
    var h=bar.offsetHeight||40;
    var bottom=hdr.getBoundingClientRect().bottom+window.scrollY;
    bar.style.position="absolute";
@@ -163,14 +184,13 @@ var TL_JOIN={
   }else{
    bar.classList.remove("is-mobile");
    hdr.classList.remove("tl-join-pad");
+   bar.style.position="";
+   bar.style.top="";
+   bar.style.left="";
+   bar.style.right="";
+   bar.style.width="";
    var slot=document.getElementById("tl-join-slot");
-   var anchor=slot||hdr;
-   var r=anchor.getBoundingClientRect();
-   bar.style.position="absolute";
-   bar.style.top=(r.top+window.scrollY)+"px";
-   bar.style.left="auto";
-   bar.style.width="auto";
-   bar.style.right=Math.max(0,document.documentElement.clientWidth-r.right)+"px";
+   if(slot&&bar.parentNode!==slot)slot.appendChild(bar);
   }
  }
  function saved(){try{return localStorage.getItem(TL_JOIN.storageKey)==="1"}catch(e){return false}}

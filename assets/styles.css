@@ -91,14 +91,6 @@ h3,
   border-bottom: 1px solid var(--rule);
 }
 
-#tl-join-slot {
-  position: absolute;
-  top: 36px;
-  right: 0;
-  width: 0;
-  height: 0;
-}
-
 .hero.tl-join-pad {
   padding-bottom: 48px !important;
 }
@@ -521,10 +513,6 @@ input:focus-visible,
 
   .hero {
     padding-top: 52px;
-  }
-
-  #tl-join-slot {
-    top: 52px;
   }
 
   .signup {
