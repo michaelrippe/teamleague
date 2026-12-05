@@ -43,14 +43,6 @@
     return "";
   }
 
-  function interestSite(id) {
-    var slug = String(id || "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    return "teamleague-hub-" + slug;
-  }
-
   function field(labelText, name, type, options) {
     var label = document.createElement("label");
     label.className = "field";
@@ -189,13 +181,6 @@
         action.appendChild(enter);
       }
     } else {
-      action.appendChild(
-        createInterestForm(
-          interestSite(league.id),
-          "Get notified",
-          "Get notified when " + (league.name || "this league") + " opens"
-        )
-      );
       var resultsHref = safeUrl(league.resultsUrl || league.url);
       if (resultsHref) {
         var results = document.createElement("a");
