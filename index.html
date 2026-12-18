@@ -150,12 +150,6 @@ h3,
   padding-bottom: 48px !important;
 }
 
-@media (max-width: 640px) {
-  .hero {
-    padding-bottom: 48px;
-  }
-}
-
 .play-mark {
   display: block;
   width: fit-content;
@@ -613,8 +607,17 @@ input:focus-visible,
 }
 
 .soon-copy {
-  min-width: min(100%, 16rem);
+  min-width: min(100%, 14rem);
   flex: 1 1 16rem;
+}
+
+.soon #tl-join-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .soon-title {
@@ -1036,6 +1039,22 @@ input:focus-visible,
 }
 /* TL-JOIN-BAR END */
 </style>
+<style>
+@media(min-width:641px){
+header.hero.hdr{display:block!important;padding:36px 0 18px!important}
+header.hero.hdr .hdr-row{display:block!important}
+header.hero.hdr .hdr-row>div:last-child{display:block!important;text-align:left!important}
+}
+@media(min-width:800px){
+header.hero.hdr{padding-top:52px!important}
+}
+.soon #tl-join{position:static;z-index:auto;top:auto;left:auto;right:auto;max-width:100%}
+.soon #tl-join-slot{margin-top:0}
+@media(max-width:640px){
+.soon #tl-join-slot{flex:1 1 100%}
+.soon #tl-join{width:100%}
+}
+</style>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -1046,9 +1065,6 @@ input:focus-visible,
             <div>
               <p class="play-mark">PLAY</p>
               <h1>Team League</h1>
-            </div>
-            <div>
-              <div id="tl-join-slot"></div>
             </div>
           </div>
           <div class="tabs">
@@ -1068,6 +1084,7 @@ input:focus-visible,
             <h2 class="soon-title" id="soon-title">One app. Every league.</h2>
             <p class="soon-line">All four leagues together in one fast web app: draft teams, track live scores, and beat your friends.</p>
           </div>
+          <div id="tl-join-slot"></div>
         </section>
 
         <section class="section" aria-labelledby="leagues-title">
@@ -1178,10 +1195,10 @@ input:focus-visible,
     <script src="assets/share.js" defer></script>
 <!-- TL-JOIN-BAR START -->
 <form id="tl-join" class="tl-join" novalidate>
- <label class="tl-join-label" for="tl-join-email">Join today</label>
+ <label class="tl-join-label" for="tl-join-email">Notify me</label>
  <input id="tl-join-email" class="tl-join-email" type="email" inputmode="email" maxlength="120" placeholder="Email" autocomplete="email" aria-label="Email" required>
  <input class="tl-join-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
- <button class="tl-join-go" type="submit" aria-label="Join">→</button>
+ <button class="tl-join-go" type="submit" aria-label="Notify me">→</button>
  <p class="tl-join-note" role="status"></p>
 </form>
 <script>
@@ -1200,7 +1217,6 @@ var TL_JOIN={
  var note=bar.querySelector(".tl-join-note");
  var go=bar.querySelector(".tl-join-go");
  var honey=bar.querySelector(".tl-join-hp");
- var mq=window.matchMedia("(max-width:"+TL_JOIN.mobileMax+"px)");
  function show(kind,text){
   bar.classList.remove("is-done","is-error","is-invalid");
   if(kind)bar.classList.add(kind);
@@ -1208,31 +1224,17 @@ var TL_JOIN={
   place();
  }
  function place(){
+  var slot=document.getElementById("tl-join-slot");
+  if(!slot)return;
+  bar.classList.remove("is-mobile");
   var hdr=document.querySelector(TL_JOIN.headerSelector);
-  if(!hdr)return;
-  var mobile=mq.matches;
-  if(mobile){
-   bar.classList.add("is-mobile");
-   hdr.classList.add("tl-join-pad");
-   if(bar.parentNode!==document.body)document.body.appendChild(bar);
-   var h=bar.offsetHeight||40;
-   var bottom=hdr.getBoundingClientRect().bottom+window.scrollY;
-   bar.style.position="absolute";
-   bar.style.top=(bottom-h)+"px";
-   bar.style.left="0";
-   bar.style.right="0";
-   bar.style.width="100%";
-  }else{
-   bar.classList.remove("is-mobile");
-   hdr.classList.remove("tl-join-pad");
-   bar.style.position="";
-   bar.style.top="";
-   bar.style.left="";
-   bar.style.right="";
-   bar.style.width="";
-   var slot=document.getElementById("tl-join-slot");
-   if(slot&&bar.parentNode!==slot)slot.appendChild(bar);
-  }
+  if(hdr)hdr.classList.remove("tl-join-pad");
+  bar.style.position="";
+  bar.style.top="";
+  bar.style.left="";
+  bar.style.right="";
+  bar.style.width="";
+  if(bar.parentNode!==slot)slot.appendChild(bar);
  }
  function saved(){try{return localStorage.getItem(TL_JOIN.storageKey)==="1"}catch(e){return false}}
  if(saved())show("is-done","You're in ✓");

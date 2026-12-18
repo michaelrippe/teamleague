@@ -114,12 +114,6 @@ h3,
   padding-bottom: 48px !important;
 }
 
-@media (max-width: 640px) {
-  .hero {
-    padding-bottom: 48px;
-  }
-}
-
 .play-mark {
   display: block;
   width: fit-content;
@@ -577,8 +571,17 @@ input:focus-visible,
 }
 
 .soon-copy {
-  min-width: min(100%, 16rem);
+  min-width: min(100%, 14rem);
   flex: 1 1 16rem;
+}
+
+.soon #tl-join-slot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .soon-title {
