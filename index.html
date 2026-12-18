@@ -585,10 +585,12 @@ input:focus-visible,
 }
 
 .soon {
-  display: grid;
-  gap: 14px;
-  margin: 0 0 6px;
-  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 2px;
+  padding: 10px 14px;
   background: var(--paper);
   border: 1px solid var(--rule);
   border-left: 4px solid var(--signal);
@@ -596,8 +598,9 @@ input:focus-visible,
 
 .soon-kicker {
   display: inline-block;
+  flex: none;
   width: fit-content;
-  margin: 0 0 8px;
+  margin: 0;
   padding: 3px 8px;
   background: var(--signal);
   color: var(--ink);
@@ -609,89 +612,24 @@ input:focus-visible,
   text-transform: uppercase;
 }
 
+.soon-copy {
+  min-width: min(100%, 16rem);
+  flex: 1 1 16rem;
+}
+
 .soon-title {
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: clamp(1.7rem, 3.4vw, 2.15rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
 }
 
 .soon-line {
-  margin: 8px 0 0;
-  max-width: 38rem;
+  margin: 3px 0 0;
+  max-width: 46rem;
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.soon-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.soon-form {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-
-.soon-field {
-  position: relative;
-  min-width: 0;
-}
-
-.soon-form input[type="email"] {
-  min-height: 48px;
-}
-
-.soon-form input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-
-.soon-form .button {
-  width: auto;
-  min-width: 7.5rem;
-  min-height: 48px;
-  padding: 0 16px;
-  font-size: 1.25rem;
-  white-space: nowrap;
-}
-
-.soon-form .form-error {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-
-.soon .interest-thanks {
-  margin: 0;
-}
-
-@media (max-width: 419px) {
-  .soon-form {
-    grid-template-columns: 1fr;
-  }
-
-  .soon-form .button {
-    width: 100%;
-  }
-}
-
-@media (min-width: 800px) {
-  .soon {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    align-items: center;
-    gap: 28px;
-    margin-top: 4px;
-    padding: 16px 20px;
-  }
+  font-size: 0.95rem;
+  line-height: 1.35;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1125,17 +1063,11 @@ input:focus-visible,
         </header>
 
         <section class="soon" aria-labelledby="soon-title">
+          <p class="soon-kicker">Coming soon</p>
           <div class="soon-copy">
-            <p class="soon-kicker">Coming soon</p>
             <h2 class="soon-title" id="soon-title">One app. Every league.</h2>
             <p class="soon-line">All four leagues together in one fast web app: draft teams, track live scores, and beat your friends.</p>
           </div>
-          <form class="interest-form soon-form" method="post" novalidate data-interest data-site="teamleague" aria-label="Get notified when the unified app opens">
-            <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <label class="soon-field"><span class="soon-sr">Email</span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="Email"></label>
-            <button type="submit" class="button button-primary">Notify me</button>
-            <p class="form-error" data-error role="alert" hidden></p>
-          </form>
         </section>
 
         <section class="section" aria-labelledby="leagues-title">
