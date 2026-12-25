@@ -168,7 +168,7 @@
 
   var LEAGUES = {
     nba: {
-      espn: "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027&seasontype=2",
+      espn: "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027&seasontype=2",
       season: 2027,
       minimum: 30,
       abbr: NBA_ABBR,
@@ -176,14 +176,14 @@
       rosterUrl: "https://mlbtl26-default-rtdb.firebaseio.com/nbatl26/game.json",
     },
     nhl: {
-      espn: "https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings?season=2027&seasontype=2",
+      espn: "https://site.web.api.espn.com/apis/v2/sports/hockey/nhl/standings?season=2027&seasontype=2",
       season: 2027,
       minimum: 32,
       abbr: NHL_ABBR,
       roster: NHL_ROSTER,
     },
     nfl: {
-      espn: "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2",
+      espn: "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2",
       season: 2026,
       minimum: 32,
       abbr: NFL_ABBR,
