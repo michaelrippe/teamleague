@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4F1EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Team League">
 <title>Team League Free Friends Draft</title>
 <meta name="description" content="Play the free friends draft game. Pick whole pro teams with friends and the most wins takes the league. NBA, NHL, NFL, and MLB. No entry fee and no prizes.">
 <link rel="canonical" href="https://playteamleague.com/">
@@ -23,6 +27,7 @@
 <meta name="twitter:image:alt" content="Team League free friends draft">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mlbtl26-default-rtdb.firebaseio.com" crossorigin>
@@ -84,6 +89,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: break-word;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .wrap {
@@ -537,7 +543,7 @@ input:-webkit-autofill {
 
 .site-footer {
   margin-top: 8px;
-  padding: 16px 0 36px;
+  padding: 16px 0 calc(36px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.95rem;
@@ -852,8 +858,9 @@ input:focus-visible,
 
 .tl-share-preview-copy {
   flex: none;
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--ink);
   border-radius: 0;
   background: var(--paper);
@@ -1193,6 +1200,13 @@ header.hero.hdr{padding-top:52px!important}
       </div>
     </div>
     <script src="assets/share.js" defer></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js");
+        });
+      }
+    </script>
 <!-- TL-JOIN-BAR START -->
 <form id="tl-join" class="tl-join" novalidate>
  <label class="tl-join-label" for="tl-join-email">Notify me</label>
